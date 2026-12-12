@@ -1,0 +1,19 @@
+---
+// Champagne band with the trust points looping slowly. Pauses on hover and focus.
+// Under reduced motion it becomes a static, wrapped row (see global.css).
+import { trust } from '../data/site';
+---
+<section aria-label="Our promises" class="marquee overflow-hidden border-y border-gold/40 bg-champagne py-5">
+  <div class="marquee-track flex w-max items-center">
+    <ul class="flex shrink-0 items-center">
+      {trust.map((t) => (
+        <li class="flex items-center"><span class="whitespace-nowrap px-8 font-display text-2xl italic md:text-3xl">{t}</span><span aria-hidden="true" class="text-gold-dark">✦</span></li>
+      ))}
+    </ul>
+    <ul aria-hidden="true" class="marquee-dup flex shrink-0 items-center">
+      {trust.map((t) => (
+        <li class="flex items-center"><span class="whitespace-nowrap px-8 font-display text-2xl italic md:text-3xl">{t}</span><span class="text-gold-dark">✦</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
