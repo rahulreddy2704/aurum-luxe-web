@@ -1,0 +1,41 @@
+---
+// 007 • Questions. Numbered accordion with native <details> (one open at a time via name="faq") and a height animation.
+import { faqs, copy } from '../data/site';
+---
+<section id="faq" class="mx-auto max-w-5xl px-6 pt-40 pb-24 md:px-10">
+  <p class="eyebrow">{copy.faq.eyebrow}</p>
+  <h2 class="mt-4 text-5xl md:text-6xl">{copy.faq.title}</h2>
+
+  <div class="mt-12 divide-y divide-espresso/10 border-y border-espresso/10">
+    {faqs.map((f, i) => (
+      <details class="faq-item group" name="faq">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center gap-6 py-7 focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
+          <span class="font-display text-lg tabular-nums text-gold-dark" aria-hidden="true">{String(i + 1).padStart(3, '0')}</span>
+          <span class="flex-1 font-display text-2xl leading-tight md:text-3xl">{f.q}</span>
+          <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-full border border-espresso/15 text-xl text-espresso transition-transform duration-500 ease-out-expo group-open:rotate-45">+</span>
+        </summary>
+        <div class="faq-body pb-8 pl-[4.5rem] pr-14 text-base leading-relaxed text-muted md:text-lg">{f.a}</div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLDetailsElement>('.faq-item').forEach((item) => {
+    const summary = item.querySelector('summary')!;
+    const body = item.querySelector<HTMLElement>('.faq-body')!;
+    summary.addEventListener('click', (e) => {
+      if (reduce) return; // native toggle
+      e.preventDefault();
+      if (item.open) {
+        gsap.to(body, { height: 0, opacity: 0, duration: 0.5, ease: 'expo.out', onComplete: () => { item.open = false; gsap.set(body, { clearProps: 'all' }); } });
+      } else {
+        item.open = true;
+        gsap.fromTo(body, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.7, ease: 'expo.out' });
+      }
+    });
+  });
+</script>
