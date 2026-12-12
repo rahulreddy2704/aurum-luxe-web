@@ -1,0 +1,69 @@
+---
+// 002 • Collections: category chips, a responsive grid of pieces, and the QuickView dialog.
+import { categories, pieces, copy } from '../data/site';
+import PieceCard from './PieceCard.astro';
+import QuickView from './QuickView.astro';
+
+const total = pieces.length;
+const countText = copy.collections.resultTemplate.replace('{n}', String(total)).replace('{total}', String(total));
+const chip = 'relative inline-flex min-h-11 items-center rounded-full border border-espresso/15 px-5 text-sm transition-colors hover:border-espresso aria-pressed:border-espresso aria-pressed:bg-espresso aria-pressed:text-pearl';
+---
+<section id="collections" class="mx-auto max-w-7xl px-6 pt-40 pb-24 md:px-10">
+  <p class="eyebrow">{copy.collections.eyebrow}</p>
+  <h2 class="mt-4 max-w-3xl text-5xl md:text-6xl">{copy.collections.title}</h2>
+  <p class="mt-4 text-sm text-muted">{copy.collections.specsNote}</p>
+
+  <div class="mt-12 flex flex-wrap items-center justify-between gap-4">
+    <div role="group" aria-label={copy.collections.filterLabel} class="flex flex-wrap gap-2">
+      {categories.map((c, i) => (
+        <button type="button" data-filter={c.value} aria-pressed={i === 0 ? 'true' : 'false'} class={chip}>{c.label}</button>
+      ))}
+    </div>
+    <p id="result-count" role="status" aria-live="polite" data-template={copy.collections.resultTemplate} class="text-sm text-muted">{countText}</p>
+  </div>
+
+  <ul id="grid" class="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+    {pieces.map((p) => <PieceCard piece={p} />)}
+  </ul>
+
+  <div id="empty" hidden class="mt-12 text-center">
+    <p class="text-muted">{copy.collections.empty}</p>
+    <button type="button" data-reset class="mt-4 inline-flex min-h-11 items-center rounded-full border border-espresso/20 px-5 text-sm hover:border-espresso">{copy.collections.reset}</button>
+  </div>
+
+  <QuickView />
+</section>
+
+<script>
+  import { syncWishlistUI, toggleWishlist, WISHLIST_EVENT } from '../lib/wishlist';
+
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#grid > li'));
+  const count = document.getElementById('result-count')!;
+  const empty = document.getElementById('empty')!;
+
+  function apply(value: string) {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === value)));
+    let shown = 0;
+    items.forEach((li) => {
+      const show = value === 'all' || li.dataset.category === value;
+      li.classList.toggle('is-out', !show);
+      if (show) shown++;
+    });
+    count.textContent = count.dataset.template!.replace('{n}', String(shown)).replace('{total}', String(items.length));
+    empty.hidden = shown !== 0;
+  }
+
+  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter!)));
+  document.querySelector('[data-reset]')?.addEventListener('click', () => apply('all'));
+
+  // Hearts (grid and QuickView). One delegated handler covers both, including cloned content.
+  document.addEventListener('click', (e) => {
+    const heart = (e.target as HTMLElement).closest<HTMLElement>('[data-wish]');
+    if (heart) toggleWishlist(heart.dataset.wish!);
+  });
+
+  window.addEventListener(WISHLIST_EVENT, syncWishlistUI);
+  syncWishlistUI();
+
+</script>

@@ -37,7 +37,12 @@ export function syncWishlistUI() {
     const on = saved.has(el.dataset.wish!);
     el.setAttribute('aria-pressed', String(on));
     el.dataset.saved = on ? 'true' : 'false';
-    el.setAttribute('aria-label', on ? el.dataset.labelOn! : el.dataset.labelOff!);
+    const label = on ? el.dataset.labelOn! : el.dataset.labelOff!;
+    el.setAttribute('aria-label', label);
+    const heart = el.querySelector('[data-heart]');
+    if (heart) heart.textContent = on ? '♥' : '♡';
+    const text = el.querySelector('[data-wish-text]');
+    if (text) text.textContent = label;
   });
   document.querySelectorAll<HTMLElement>('[data-wish-count]').forEach((el) => (el.textContent = String(saved.size)));
 }

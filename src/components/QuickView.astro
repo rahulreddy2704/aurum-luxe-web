@@ -1,0 +1,133 @@
+---
+// QuickView: one <dialog>, one <template> per piece. Native Esc closes; scroll is locked while open.
+import { Image } from 'astro:assets';
+import { pieces, categories, contact, copy, priceNote } from '../data/site';
+import { photo } from '../lib/images';
+
+const btn = 'inline-flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-medium transition-colors';
+const categoryLabel = (v: string) => categories.find((c) => c.value === v)?.label ?? '';
+---
+<dialog id="quickview" aria-labelledby="qv-title" data-wa-number={contact.whatsapp} data-wa-text={contact.whatsappText}
+  class="m-auto max-h-[90dvh] w-[min(100%-2rem,68rem)] overflow-y-auto rounded-panel bg-pearl p-0 text-espresso backdrop:bg-espresso/60">
+  <div class="relative">
+    <button type="button" data-close class="absolute right-4 top-4 z-10 min-h-11 rounded-full bg-pearl/95 px-5 text-sm font-medium shadow-sm">{copy.collections.close}</button>
+    <div id="qv-body"></div>
+  </div>
+</dialog>
+
+{pieces.map((p) => {
+  const slides = [p.image, ...p.gallery].map((f) => photo(f));
+  const specs: [string, string][] = [
+    ['Metal', p.metal],
+    ...(p.stones ? [['Stones', p.stones] as [string, string]] : []),
+    ['Approx. weight', p.approxWeight],
+    ['Occasion', p.occasion],
+    ['Category', categoryLabel(p.category)],
+  ];
+  return (
+    <template data-qv={p.slug}>
+      <div class="grid md:grid-cols-[1.2fr_1fr]">
+        <div class="relative bg-champagne" data-carousel>
+          <div class="relative aspect-[4/5] overflow-hidden md:aspect-auto md:h-full md:min-h-[32rem]">
+            {slides.map((s, i) => (
+              <Image src={s.src} alt={s.alt} widths={[800, 1200]} sizes="(min-width: 768px) 55vw, 100vw" data-slide hidden={i !== 0} class="absolute inset-0 h-full w-full object-cover" />
+            ))}
+          </div>
+          {slides.length > 1 && (
+            <div class="absolute inset-x-0 bottom-4 flex items-center justify-between px-4">
+              <button type="button" data-prev aria-label={copy.collections.galleryPrev} class="grid size-11 place-items-center rounded-full bg-pearl/95 text-lg shadow-sm">←</button>
+              <p class="rounded-full bg-espresso/75 px-3 py-1 text-sm text-pearl" aria-live="polite"><span data-index>1</span> / {slides.length}</p>
+              <button type="button" data-next aria-label={copy.collections.galleryNext} class="grid size-11 place-items-center rounded-full bg-pearl/95 text-lg shadow-sm">→</button>
+            </div>
+          )}
+        </div>
+
+        <div class="flex flex-col gap-6 p-7 md:p-10">
+          <div>
+            <p class="eyebrow">{categoryLabel(p.category)}</p>
+            <h2 id="qv-title" class="mt-3 text-4xl leading-tight md:text-5xl">{p.name}</h2>
+          </div>
+          <p class="text-base leading-relaxed text-muted">{p.description}</p>
+          <div>
+            <p class="font-display text-3xl">{copy.collections.priceOnRequest}</p>
+            <p class="mt-1 text-sm text-muted">{priceNote}</p>
+          </div>
+          <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-espresso/10 py-5 text-sm">
+            {specs.map(([k, v]) => (
+              <div class={k === 'Stones' ? 'col-span-2' : ''}><dt class="text-muted">{k}</dt><dd class="mt-0.5 font-medium">{v}</dd></div>
+            ))}
+          </dl>
+          <p class="text-sm text-muted">{copy.collections.specsNote}</p>
+          <div class="mt-auto flex flex-wrap gap-3 pt-2">
+            <a data-wa href="#" target="_blank" rel="noopener" class={`${btn} bg-espresso text-pearl hover:bg-gold-dark`}>{copy.collections.enquire}</a>
+            <button type="button" data-wish={p.slug} data-label-on={copy.collections.wishlistRemove} data-label-off={copy.collections.wishlistAdd} aria-pressed="false" class={`${btn} border border-espresso/20 hover:border-espresso`}>
+              <span data-heart aria-hidden="true" class="mr-2 text-gold-dark">♡</span><span data-wish-text>{copy.collections.wishlistAdd}</span>
+            </button>
+            <button type="button" data-book class={`${btn} text-gold-dark underline underline-offset-4 hover:text-espresso`}>{copy.collections.seeInStore}</button>
+          </div>
+        </div>
+      </div>
+    </template>
+  );
+})}
+
+<script>
+  import { lockScroll, unlockScroll } from '../lib/dom';
+  import { whatsappUrl, prefillAppointment } from '../lib/enquiry';
+  import { syncWishlistUI } from '../lib/wishlist';
+
+  const dialog = document.getElementById('quickview') as HTMLDialogElement;
+  const body = document.getElementById('qv-body')!;
+  let trigger: HTMLElement | null = null;
+
+  function wireCarousel(root: HTMLElement) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+    const counter = root.querySelector('[data-index]');
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => (s.hidden = k !== i));
+      if (counter) counter.textContent = String(i + 1);
+    };
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(i - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(i + 1));
+  }
+
+  function open(slug: string, from: HTMLElement) {
+    const tpl = document.querySelector<HTMLTemplateElement>(`template[data-qv="${slug}"]`);
+    if (!tpl) return;
+    trigger = from;
+    body.replaceChildren(tpl.content.cloneNode(true));
+
+    const name = body.querySelector('#qv-title')?.textContent ?? '';
+    const wa = body.querySelector<HTMLAnchorElement>('[data-wa]');
+    if (wa) wa.href = whatsappUrl(dialog.dataset.waNumber!, `${dialog.dataset.waText} I'm interested in ${name}.`);
+
+    const carousel = body.querySelector<HTMLElement>('[data-carousel]');
+    if (carousel && carousel.querySelectorAll('[data-slide]').length > 1) wireCarousel(carousel);
+
+    body.querySelector<HTMLElement>('[data-book]')?.addEventListener('click', () => {
+      prefillAppointment({ note: `I would like to see ${name} in person.` });
+      dialog.close();
+      document.getElementById('appointment')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    syncWishlistUI();
+    lockScroll();
+    dialog.showModal();
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const opener = target.closest<HTMLElement>('[data-open]');
+    if (opener) return open(opener.dataset.open!, opener);
+    if (target.closest('[data-close]')) dialog.close();
+    if (target === dialog) dialog.close(); // click on the backdrop
+  });
+
+  dialog.addEventListener('close', () => {
+    unlockScroll();
+    trigger?.focus({ preventScroll: true });
+    trigger = null;
+  });
+</script>

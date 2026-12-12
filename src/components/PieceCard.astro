@@ -1,0 +1,29 @@
+---
+// One piece in the collection grid. The image and title open QuickView; the heart saves to the wishlist.
+import { Image } from 'astro:assets';
+import type { Piece } from '../data/site';
+import { copy } from '../data/site';
+import { photo } from '../lib/images';
+
+interface Props { piece: Piece }
+const { piece } = Astro.props;
+const img = photo(piece.image);
+const labelOn = `${copy.collections.wishlistRemove}: ${piece.name}`;
+const labelOff = `${copy.collections.wishlistAdd}: ${piece.name}`;
+---
+<li data-category={piece.category} class="group">
+  <div class="relative aspect-[4/5] overflow-hidden rounded-card bg-champagne">
+    <button type="button" data-open={piece.slug} aria-label={`${copy.collections.viewDetails}: ${piece.name}`} class="absolute inset-0 block w-full cursor-pointer">
+      <Image src={img.src} alt={img.alt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" class="h-full w-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]" />
+    </button>
+    {piece.tag && <span class="pointer-events-none absolute left-4 top-4 rounded-full bg-pearl/95 px-3 py-1 text-xs uppercase tracking-[0.14em] text-espresso">{piece.tag}</span>}
+    <button type="button" data-wish={piece.slug} data-label-on={labelOn} data-label-off={labelOff} aria-pressed="false" aria-label={labelOff} class="absolute right-3 top-3 grid size-11 place-items-center rounded-full bg-pearl/95 text-xl text-gold-dark shadow-sm transition-transform duration-300 active:scale-90 data-[saved=true]:bg-blush">
+      <span data-heart aria-hidden="true">♡</span>
+    </button>
+  </div>
+  <div class="mt-5">
+    <h3 class="text-2xl leading-tight"><button type="button" data-open={piece.slug} class="cursor-pointer text-left transition-colors hover:text-gold-dark">{piece.name}</button></h3>
+    <p class="mt-1 text-sm text-muted">{piece.metal} · {piece.approxWeight}</p>
+    <p class="mt-2 text-sm font-medium">{copy.collections.priceOnRequest}</p>
+  </div>
+</li>
