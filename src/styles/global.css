@@ -12,7 +12,8 @@
   --color-espresso-soft: #3a332b;
   --color-gold: #c9a96e;       /* decorative only: rules, icons, on dark backgrounds */
   --color-gold-dark: #7a6136;  /* gold text on light backgrounds (AA) */
-  --color-muted: #6d655b;
+  --color-muted: #6d655b;      /* AA on pearl and champagne. Do not use on blush (4.2:1). */
+  --color-danger: #8a2b1f;     /* form errors on pearl (AA) */
 
   --font-display: "Cormorant Garamond Variable", Georgia, serif;
   --font-sans: "Jost Variable", system-ui, sans-serif;
@@ -32,9 +33,30 @@
   :focus-visible { outline: 2px solid var(--color-gold-dark); outline-offset: 3px; }
 }
 
+@layer components {
+  .eyebrow { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-gold-dark); font-weight: 500; }
+}
+
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+section[id] { scroll-margin-top: 6rem; }
+
+/* Entrance: the headline rises in. Without JS (scripting: none) it is shown at once. */
+@keyframes rise { from { opacity: 0; transform: translateY(0.25em); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.9s var(--ease-out-expo) both; }
+.rise-2 { animation-delay: 0.12s; }
+@media (scripting: none) { .rise { animation: none; } }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 48s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+
+.is-out { display: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .marquee-track { animation: none !important; flex-wrap: wrap; justify-content: center; }
+  .marquee-dup { display: none; }
 }
