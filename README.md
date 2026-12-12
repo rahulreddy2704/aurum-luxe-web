@@ -57,3 +57,33 @@ Vercel's Hobby plan is for personal, non-commercial use. A client's commercial s
 Replace the placeholders in `src/data/site.ts` (address, phone, email, Instagram, pieces, prices note, testimonials) with verified information. Keep the "illustrative" and concept labels unless the content is real. Do not add hallmark, certification, buy-back or exchange claims unless the business can substantiate them.
 
 Photos: Unsplash (free licence).
+
+## Client handoff checklist
+
+**Placeholders still in the site** (file and line, as of this commit)
+
+- `src/data/site.ts:11`: agency name and URL `https://smanvit.com`. Confirm before a client sees it.
+- `src/data/site.ts:15`: WhatsApp number falls back to `910000000000`. Set `PUBLIC_WHATSAPP_NUMBER` in Vercel.
+- `src/data/site.ts:18`: phone `+91 90000 00000`. Replace it, then restore `telephone` in the JSON-LD (`src/layouts/Base.astro`).
+- `src/data/site.ts:19`: email `hello@aurumandco.example`. Replace it, then restore `email` in the JSON-LD.
+- `src/data/site.ts:20`: showroom address is the area only ("full address shared on booking"). Replace it only with a real address the business agrees to publish.
+- `src/data/site.ts:22`: map link is an area search, not a pin. Keep it unless the business gives an address.
+- `src/data/site.ts:23`: Instagram is `#`. Replace it with the real profile.
+- `src/data/site.ts` (pieces, testimonials, stats, care tips, FAQ): all illustrative. Keep the "illustrative" labels unless the content is verified.
+- `astro.config.mjs:7`: fallback site URL is `https://aurum-luxe.vercel.app`, which is not this project's domain. Set `PUBLIC_SITE_URL` in Vercel (done for `aurum-luxe-web`).
+- Photos are Unsplash stock images, not the business's own.
+
+**Environment variables** (Vercel → Project → Settings → Environment Variables)
+
+| Variable | Status | Used in |
+|---|---|---|
+| `PUBLIC_SITE_URL` | Set to `https://aurum-luxe-web-zeta.vercel.app` for production. Change it to the custom domain when one exists. | `astro.config.mjs`, sitemap, canonical and OG tags |
+| `PUBLIC_WHATSAPP_NUMBER` | Not set. Digits only, with country code. | `src/data/site.ts:15` |
+| `PUBLIC_FORM_ENDPOINT` | Not set. Optional. If empty, appointment requests open WhatsApp. | `src/components/Appointment.astro:8` |
+
+**Claims that must not be added without proof**
+
+- Hallmarking: no statement that this brand's pieces are hallmarked. The FAQ explains what a BIS hallmark is in general terms only, and says the business confirms its own policy.
+- Certification: no BIS, GIA or IGI certification, and no awards or press logos.
+- Buy-back or exchange terms: the FAQ says these vary by piece and that the business publishes its policy.
+- Live gold rates or prices. Every piece stays "Price on request".
