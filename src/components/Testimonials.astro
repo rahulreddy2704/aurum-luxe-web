@@ -1,0 +1,72 @@
+---
+// 006 • Kind words. One quote at a time with a fade. Auto-advances every 7s; paused by hover, focus or the button.
+// Reduced motion starts paused and does not fade. Labelled as illustrative.
+import { testimonials, copy } from '../data/site';
+const total = testimonials.length;
+const btn = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-espresso/15 px-4 text-sm transition-colors hover:border-espresso';
+---
+<section id="stories" aria-labelledby="stories-title" class="mx-auto max-w-5xl px-6 pt-40 pb-24 md:px-10">
+  <p class="eyebrow">{copy.testimonials.eyebrow}</p>
+  <h2 id="stories-title" class="sr-only">{copy.testimonials.label}</h2>
+  <p class="mt-3 text-sm text-muted">{copy.testimonials.label}</p>
+
+  <div id="quotes" role="region" aria-roledescription="carousel" aria-label={copy.testimonials.label} class="relative mt-12 min-h-[18rem]">
+    {testimonials.map((t, i) => (
+      <figure role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${total}`} data-slide hidden={i !== 0} class="[&:not([hidden])]:animate-[fade-in_0.9s_var(--ease-out-expo)]">
+        <blockquote class="font-display text-4xl italic leading-snug md:text-5xl">“{t.quote}”</blockquote>
+        <figcaption class="mt-8 text-sm text-muted"><span class="font-medium text-espresso">{t.name}</span> · {t.role}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <div class="mt-10 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <button type="button" data-prev aria-label={copy.testimonials.prev} class={btn}>←</button>
+      <button type="button" data-next aria-label={copy.testimonials.next} class={btn}>→</button>
+      <p class="ml-3 text-sm text-muted" aria-live="off"><span id="quote-index">1</span> / {total}</p>
+    </div>
+    <button type="button" data-pause data-label-pause={copy.testimonials.pause} data-label-play={copy.testimonials.play} aria-pressed="false" class={btn}>{copy.testimonials.pause}</button>
+  </div>
+</section>
+
+<script>
+  const region = document.getElementById('quotes')!;
+  const slides = Array.from(region.querySelectorAll<HTMLElement>('[data-slide]'));
+  const counter = document.getElementById('quote-index')!;
+  const pauseBtn = document.querySelector<HTMLButtonElement>('[data-pause]')!;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0;
+  let timer: number | undefined;
+  let manual = reduce; // reduced motion starts paused
+  let hovering = false;
+  let focused = false;
+
+  function show(n: number) {
+    index = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => (s.hidden = k !== index));
+    counter.textContent = String(index + 1);
+  }
+
+  function running() { return !manual && !hovering && !focused; }
+  function sync() {
+    window.clearInterval(timer);
+    if (running()) timer = window.setInterval(() => show(index + 1), 7000);
+  }
+
+  const labelPause = pauseBtn.dataset.labelPause!;
+  const labelPlay = pauseBtn.dataset.labelPlay!;
+  pauseBtn.textContent = reduce ? labelPlay : labelPause;
+  pauseBtn.addEventListener('click', () => {
+    manual = !manual;
+    pauseBtn.setAttribute('aria-pressed', String(manual));
+    pauseBtn.textContent = manual ? labelPlay : labelPause;
+    sync();
+  });
+  document.querySelector('[data-prev]')!.addEventListener('click', () => { show(index - 1); sync(); });
+  document.querySelector('[data-next]')!.addEventListener('click', () => { show(index + 1); sync(); });
+  region.addEventListener('mouseenter', () => { hovering = true; sync(); });
+  region.addEventListener('mouseleave', () => { hovering = false; sync(); });
+  region.addEventListener('focusin', () => { focused = true; sync(); });
+  region.addEventListener('focusout', () => { focused = false; sync(); });
+  sync();
+</script>
