@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
-import { statement } from '../data/site';
+import TrustMarquee from '../components/TrustMarquee.astro';
+import Statement from '../components/Statement.astro';
 ---
 <Base>
   <Nav />
   <main>
     <Hero />
-    <section class="mx-auto max-w-6xl px-6 pt-40 pb-24">
-      <p data-reveal-words class="font-display text-3xl leading-tight md:text-5xl">{statement}</p>
-    </section>
+    <TrustMarquee />
+    <Statement />
   </main>
 </Base>
