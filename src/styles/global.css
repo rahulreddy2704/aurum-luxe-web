@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+@import "@fontsource-variable/jost";
+
+/* Design tokens. Use via Tailwind classes (bg-pearl, text-espresso, text-gold-dark, font-display, rounded-card …). */
+@theme {
+  --color-pearl: #faf8f4;
+  --color-champagne: #efe7da;
+  --color-blush: #ead9cf;
+  --color-espresso: #2b2620;
+  --color-espresso-soft: #3a332b;
+  --color-gold: #c9a96e;       /* decorative only: rules, icons, on dark backgrounds */
+  --color-gold-dark: #7a6136;  /* gold text on light backgrounds (AA) */
+  --color-muted: #6d655b;
+
+  --font-display: "Cormorant Garamond Variable", Georgia, serif;
+  --font-sans: "Jost Variable", system-ui, sans-serif;
+
+  --radius-input: 10px;
+  --radius-card: 20px;
+  --radius-panel: 32px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { background: var(--color-pearl); color: var(--color-espresso); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  body { font-size: 1rem; line-height: 1.65; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; }
+  em { font-style: italic; }
+  ::selection { background: var(--color-gold); color: var(--color-espresso); }
+  :focus-visible { outline: 2px solid var(--color-gold-dark); outline-offset: 3px; }
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
