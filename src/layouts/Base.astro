@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { brand, contact, pieces } from '../data/site';
+import { brand, pieces } from '../data/site';
 // Body font for the headline and UI, preloaded so text paints without a font-swap delay.
 import displayUrl from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
 
@@ -24,9 +24,8 @@ const jsonLd = {
       description: brand.conceptNote,
       url: siteUrl.href,
       image: ogImage.href,
-      telephone: contact.phone,
-      email: contact.email,
-      address: { '@type': 'PostalAddress', streetAddress: contact.address[0], addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' },
+      // telephone and email are omitted while they are placeholders (see TODO in src/data/site.ts).
+      address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' },
     },
     {
       '@type': 'ItemList',
