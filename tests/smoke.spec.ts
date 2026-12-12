@@ -230,6 +230,12 @@ test('404 page is styled and links back', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Back to the collection' })).toBeVisible();
 });
 
+test('appointment: the form email field is labelled "(optional)", and the contact details show Email', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#appointment-form').getByLabel('Email (optional)')).toHaveAttribute('id', 'appt-email');
+  await expect(page.locator('dt', { hasText: 'Email' })).toBeVisible();
+});
+
 test('form errors and status are announced in live regions', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#appt-status')).toHaveAttribute('role', 'status');

@@ -207,7 +207,7 @@ export const copy = {
     addressLabel: 'Showroom',
     hoursLabel: 'Hours',
     callLabel: 'Call',
-    emailLabel: 'Email',
+    contactEmailLabel: 'Email',
     mapLabel: 'Open in Google Maps',
   },
   footer: { credit: 'Website by', instagram: 'Instagram', copyright: '© {year} Aurum & Co.' },
