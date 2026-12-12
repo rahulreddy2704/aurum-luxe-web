@@ -1,0 +1,36 @@
+---
+// Footer: wordmark, links, contact, and the concept note (the only place it appears in full).
+import { brand, contact, nav, copy } from '../data/site';
+const year = new Date().getFullYear();
+const copyright = copy.footer.copyright.replace('{year}', String(year));
+const link = 'inline-flex min-h-11 items-center underline-offset-4 transition-colors hover:text-gold-dark hover:underline';
+---
+<footer class="border-t border-espresso/10 bg-champagne">
+  <div class="mx-auto max-w-7xl px-6 py-20 md:px-10">
+    <p class="break-words font-display text-6xl italic leading-none sm:text-7xl md:text-9xl">{brand.name}</p>
+
+    <div class="mt-16 grid gap-12 md:grid-cols-3">
+      <nav aria-label="Footer">
+        <ul class="flex flex-col">
+          {nav.map((n) => <li><a href={n.href} class={link}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <address class="not-italic leading-relaxed">
+        {contact.address.map((l) => <span class="block">{l}</span>)}
+        <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} class={`${link} mt-4`}>{contact.phone}</a>
+        <a href={`mailto:${contact.email}`} class={`${link} break-all`}>{contact.email}</a>
+        <a href={contact.instagram} target="_blank" rel="noopener" class={link}>{copy.footer.instagram}</a>
+      </address>
+
+      <div>
+        <p class="text-sm leading-relaxed text-muted">{brand.conceptNote}</p>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-espresso/10 pt-6 text-sm text-muted">
+      <p>{copyright}</p>
+      <p>{copy.footer.credit} <a href={brand.agency.url} target="_blank" rel="noopener" class={link}>{brand.agency.name}</a></p>
+    </div>
+  </div>
+</footer>
