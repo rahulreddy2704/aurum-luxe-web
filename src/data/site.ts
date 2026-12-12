@@ -133,6 +133,7 @@ export const appointment = {
 
 // UI copy for every component. Components read from here, never hard-code text.
 export const copy = {
+  notFound: { eyebrow: '404 • Not found', title: 'This page has moved on.', body: 'The page you are looking for is not here. Browse the collection or book a visit instead.', cta: 'Back to the collection' },
   badge: 'Concept project · Aurum & Co.',
   statement: { eyebrow: '001 • Our philosophy', note: 'Figures are illustrative.' },
   collections: {
