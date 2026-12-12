@@ -245,16 +245,17 @@ test('trust marquee: the pause button pauses and resumes the animation, from the
   expect(box!.width).toBeGreaterThanOrEqual(24);
   expect(box!.height).toBeGreaterThanOrEqual(24);
   await expect(btn).toHaveAttribute('aria-pressed', 'false');
+  await expect(btn).toHaveAccessibleName('Pause trust messages animation');
   expect(await state()).toBe('running');
+  const marqueeBox = await page.locator('[data-marquee]').boundingBox();
+  expect(box!.x, 'button sits outside the scrolling track').toBeGreaterThanOrEqual(marqueeBox!.x + marqueeBox!.width - 1);
   await btn.focus();
   await page.keyboard.press('Enter');
   await expect(btn).toHaveAttribute('aria-pressed', 'true');
-  await expect(btn).toHaveAttribute('aria-label', 'Play the promises');
-  await expect(btn).toHaveText('Play');
+  await expect(btn).toHaveAccessibleName('Pause trust messages animation');
   expect(await state()).toBe('paused');
   await btn.click();
   await expect(btn).toHaveAttribute('aria-pressed', 'false');
-  await expect(btn).toHaveAttribute('aria-label', 'Pause the promises');
   expect(await state()).toBe('running');
 });
 
