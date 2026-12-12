@@ -1,0 +1,212 @@
+---
+// 008 • Visit the showroom. Inline validation, date rules (no past dates, no Mondays), and submit via
+// fetch to PUBLIC_FORM_ENDPOINT when set; otherwise the details open in WhatsApp.
+import { Image } from 'astro:assets';
+import { appointment, contact, copy } from '../data/site';
+import { photo } from '../lib/images';
+const img = photo('appointment-showroom.jpg');
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const occasions = [copy.appointment.general, ...appointment.occasions];
+const field = 'mt-2 w-full min-h-11 rounded-input border border-espresso/20 bg-pearl px-4 py-3 text-base focus-visible:outline-offset-2';
+const label = 'text-sm font-medium';
+const errorCls = 'mt-1 hidden text-sm text-danger';
+const preferNot = appointment.budgets.indexOf('Prefer not to say');
+---
+<section id="appointment" class="mx-auto max-w-7xl px-6 pt-40 pb-24 md:px-10">
+  <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p class="eyebrow">{copy.appointment.eyebrow}</p>
+      <h2 class="mt-4 text-5xl md:text-6xl">{copy.appointment.title}</h2>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-muted">{copy.appointment.body}</p>
+
+      <figure class="relative mt-10 aspect-[4/3] overflow-hidden rounded-panel bg-champagne">
+        <Image src={img.src} alt={img.alt} widths={[800, 1200]} sizes="(min-width: 1024px) 45vw, 100vw" class="h-full w-full object-cover" />
+      </figure>
+
+      <dl class="mt-10 grid gap-8 text-base sm:grid-cols-2">
+        <div><dt class="eyebrow">{copy.appointment.addressLabel}</dt><dd class="mt-3 leading-relaxed">{contact.address.map((l) => <span class="block">{l}</span>)}</dd></div>
+        <div><dt class="eyebrow">{copy.appointment.hoursLabel}</dt><dd class="mt-3 leading-relaxed">{contact.hours.map((l) => <span class="block">{l}</span>)}</dd></div>
+        <div><dt class="eyebrow">{copy.appointment.callLabel}</dt><dd class="mt-3"><a href={`tel:${contact.phone.replace(/\s+/g, '')}`} class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-gold-dark">{contact.phone}</a></dd></div>
+        <div><dt class="eyebrow">{copy.appointment.emailLabel}</dt><dd class="mt-3"><a href={`mailto:${contact.email}`} class="inline-flex min-h-11 items-center break-all underline underline-offset-4 hover:text-gold-dark">{contact.email}</a></dd></div>
+        <div class="sm:col-span-2"><a href={contact.mapsUrl} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-gold-dark">{copy.appointment.mapLabel}</a></div>
+      </dl>
+    </div>
+
+    <form id="appointment-form" novalidate data-endpoint={endpoint} data-wa-number={contact.whatsapp} data-sending={copy.appointment.sending} data-success={copy.appointment.success} data-whatsapp={copy.appointment.whatsappOpened} data-error={copy.appointment.error} data-submit={copy.appointment.submit} data-err-name={copy.appointment.nameError} data-err-phone={copy.appointment.phoneError} data-err-email={copy.appointment.emailError} data-err-consent={copy.appointment.consentError} data-err-date-required={copy.appointment.dateRequired} data-err-date-rule={copy.appointment.dateError} class="rounded-panel bg-champagne p-7 md:p-10">
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label for="appt-name" class={label}>{copy.appointment.nameLabel}</label>
+          <input id="appt-name" name="name" type="text" autocomplete="name" required aria-describedby="appt-name-err" class={field} />
+          <p id="appt-name-err" class={errorCls}>{copy.appointment.nameError}</p>
+        </div>
+        <div>
+          <label for="appt-phone" class={label}>{copy.appointment.phoneLabel}</label>
+          <div class="mt-2 flex">
+            <span class="grid min-h-11 place-items-center rounded-l-input border border-r-0 border-espresso/20 bg-blush px-3 text-sm">{copy.appointment.phonePrefix}</span>
+            <input id="appt-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required aria-describedby="appt-phone-err" class="min-h-11 w-full rounded-r-input border border-espresso/20 bg-pearl px-4 py-3 text-base" />
+          </div>
+          <p id="appt-phone-err" class={errorCls}>{copy.appointment.phoneError}</p>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="appt-email" class={label}>{copy.appointment.emailLabel}</label>
+          <input id="appt-email" name="email" type="email" autocomplete="email" aria-describedby="appt-email-err" class={field} />
+          <p id="appt-email-err" class={errorCls}>{copy.appointment.emailError}</p>
+        </div>
+        <div>
+          <label for="appt-date" class={label}>{copy.appointment.dateLabel}</label>
+          <input id="appt-date" name="date" type="date" required aria-describedby="appt-date-err" class={field} />
+          <p id="appt-date-err" class={errorCls}></p>
+        </div>
+        <div>
+          <label for="appt-occasion" class={label}>{copy.appointment.occasionLabel}</label>
+          <select id="appt-occasion" name="occasion" class={field}>
+            {occasions.map((o, i) => <option value={o} selected={i === 0}>{o}</option>)}
+          </select>
+        </div>
+        <fieldset class="sm:col-span-2">
+          <legend class={label}>{copy.appointment.slotLabel}</legend>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {appointment.slots.map((s) => (
+              <label class="relative inline-flex min-h-11 cursor-pointer items-center rounded-full border border-espresso/20 px-4 text-sm transition-colors has-[:checked]:border-espresso has-[:checked]:bg-espresso has-[:checked]:text-pearl has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-dark">
+                <input type="radio" name="time" value={s} class="sr-only" />{s}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div>
+          <label for="appt-budget" class={label}>{copy.appointment.budgetLabel}</label>
+          <select id="appt-budget" name="budget" class={field}>
+            {appointment.budgets.map((b, i) => <option value={b} selected={i === preferNot}>{b}</option>)}
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="appt-message" class={label}>{copy.appointment.messageLabel}</label>
+          <textarea id="appt-message" name="message" rows="4" maxlength="500" class={`${field} py-3`}></textarea>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <label class="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+          <input type="checkbox" name="consent" required aria-describedby="appt-consent-err" class="mt-1 size-5 shrink-0 accent-espresso" />
+          <span>{copy.appointment.consent}</span>
+        </label>
+        <p id="appt-consent-err" class={errorCls}>{copy.appointment.consentError}</p>
+      </div>
+
+      <button type="submit" class="mt-8 inline-flex min-h-11 items-center rounded-full bg-espresso px-8 text-sm font-medium text-pearl transition-colors hover:bg-gold-dark disabled:opacity-60">{copy.appointment.submit}</button>
+      <p id="appt-status" role="status" aria-live="polite" class="mt-4 min-h-6 text-sm"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { validateName, validatePhone, validateEmail, validateDate, localToday } from '../lib/appointment';
+  import { whatsappUrl, APPOINTMENT_EVENT, type AppointmentPrefill } from '../lib/enquiry';
+
+  const form = document.getElementById('appointment-form') as HTMLFormElement;
+  const status = document.getElementById('appt-status')!;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const dateInput = document.getElementById('appt-date') as HTMLInputElement;
+  const nameInput = document.getElementById('appt-name') as HTMLInputElement;
+  const phoneInput = document.getElementById('appt-phone') as HTMLInputElement;
+  const emailInput = document.getElementById('appt-email') as HTMLInputElement;
+  const consentInput = form.elements.namedItem('consent') as HTMLInputElement;
+  dateInput.min = localToday();
+
+  // Show or clear one field's error. The message text comes from data attributes set from site.ts.
+  function mark(input: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, errorId: string, text: string | null) {
+    const el = document.getElementById(errorId)!;
+    if (text) {
+      el.textContent = text;
+      el.classList.remove('hidden');
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      el.textContent = '';
+      el.classList.add('hidden');
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  const d = form.dataset as Record<string, string>;
+  function checkName() { const ok = validateName(nameInput.value); mark(nameInput, 'appt-name-err', ok ? null : d.errName); return ok; }
+  function checkPhone() { const ok = validatePhone(phoneInput.value); mark(phoneInput, 'appt-phone-err', ok ? null : d.errPhone); return ok; }
+  function checkEmail() { const ok = validateEmail(emailInput.value); mark(emailInput, 'appt-email-err', ok ? null : d.errEmail); return ok; }
+  function checkDate() {
+    const code = validateDate(dateInput.value, localToday());
+    const text = code === '' ? null : code === 'required' ? d.errDateRequired : d.errDateRule;
+    mark(dateInput, 'appt-date-err', text);
+    return code === '';
+  }
+  function checkConsent() { const ok = consentInput.checked; mark(consentInput, 'appt-consent-err', ok ? null : d.errConsent); return ok; }
+
+  nameInput.addEventListener('blur', checkName);
+  phoneInput.addEventListener('blur', checkPhone);
+  emailInput.addEventListener('blur', checkEmail);
+  dateInput.addEventListener('change', checkDate);
+
+  // The bridal CTA and "book a visit" from a piece pre-fill the form.
+  window.addEventListener(APPOINTMENT_EVENT, (e) => {
+    const detail = (e as CustomEvent<AppointmentPrefill>).detail ?? {};
+    if (detail.occasion) {
+      const sel = document.getElementById('appt-occasion') as HTMLSelectElement;
+      if (Array.from(sel.options).some((o) => o.value === detail.occasion)) sel.value = detail.occasion;
+    }
+    if (detail.note) {
+      const ta = document.getElementById('appt-message') as HTMLTextAreaElement;
+      if (!ta.value.trim()) ta.value = detail.note;
+    }
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.textContent = '';
+    // Run every check so all errors show at once, then focus the first invalid field.
+    const results = [checkName(), checkPhone(), checkEmail(), checkDate(), checkConsent()];
+    const firstBad = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (results.includes(false)) { firstBad?.focus(); return; }
+
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get('name') ?? '').trim(),
+      phone: '+91 ' + String(fd.get('phone') ?? '').replace(/\s+/g, ''),
+      email: String(fd.get('email') ?? '').trim(),
+      date: String(fd.get('date') ?? ''),
+      time: String(fd.get('time') ?? ''),
+      occasion: String(fd.get('occasion') ?? ''),
+      budget: String(fd.get('budget') ?? ''),
+      message: String(fd.get('message') ?? '').trim(),
+      source: 'aurum-website',
+    };
+    const summary = [
+      'Appointment request',
+      'Name: ' + payload.name,
+      'Phone: ' + payload.phone,
+      payload.email && 'Email: ' + payload.email,
+      'Date: ' + payload.date,
+      payload.time && 'Time: ' + payload.time,
+      'Occasion: ' + payload.occasion,
+      'Budget: ' + payload.budget,
+      payload.message && 'Message: ' + payload.message,
+    ].filter(Boolean).join('\n');
+
+    submit.disabled = true;
+    submit.textContent = d.sending;
+    try {
+      if (d.endpoint) {
+        const res = await fetch(d.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        status.textContent = d.success;
+        form.reset();
+        dateInput.min = localToday();
+      } else {
+        window.open(whatsappUrl(d.waNumber, summary), '_blank', 'noopener');
+        status.textContent = d.whatsapp;
+      }
+    } catch {
+      status.textContent = d.error;
+    } finally {
+      submit.disabled = false;
+      submit.textContent = d.submit;
+    }
+  });
+</script>
