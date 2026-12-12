@@ -1,0 +1,33 @@
+---
+// 004 • Bridal. Full-bleed photo with a dark gradient. The CTA opens the appointment form with "Wedding / bridal" preselected.
+import { Image } from 'astro:assets';
+import { bridal, copy, appointment } from '../data/site';
+import { photo } from '../lib/images';
+const img = photo(bridal.image);
+const bridalOccasion = appointment.occasions.find((o) => o.startsWith('Wedding')) ?? '';
+---
+<section id="bridal" class="relative isolate overflow-hidden bg-espresso text-pearl">
+  <Image src={img.src} alt={img.alt} widths={[800, 1200, 1600]} sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-linear-to-r from-espresso via-espresso/85 to-espresso/35"></div>
+
+  <div class="mx-auto flex min-h-[80svh] max-w-7xl items-center px-6 py-32 md:px-10">
+    <div class="max-w-2xl">
+      <p class="eyebrow !text-gold">{copy.bridal.eyebrow}</p>
+      <h2 class="mt-4 text-5xl md:text-7xl">{bridal.title[0]}<br /><em class="!text-gold">{bridal.title[1]}</em></h2>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-pearl/85">{bridal.body}</p>
+      <ul class="mt-8 space-y-3">
+        {bridal.points.map((p) => (
+          <li class="flex gap-3 text-pearl/90"><span aria-hidden="true" class="mt-3 h-px w-5 shrink-0 bg-gold"></span>{p}</li>
+        ))}
+      </ul>
+      <a href={bridal.cta.href} data-bridal-cta data-occasion={bridalOccasion} class="mt-10 inline-flex min-h-11 items-center rounded-full bg-pearl px-7 text-sm font-medium text-espresso transition-colors hover:bg-gold">{bridal.cta.label}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { prefillAppointment } from '../lib/enquiry';
+  document.querySelector<HTMLAnchorElement>('[data-bridal-cta]')?.addEventListener('click', (e) => {
+    prefillAppointment({ occasion: (e.currentTarget as HTMLElement).dataset.occasion });
+  });
+</script>
