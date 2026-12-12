@@ -66,11 +66,17 @@ const jsonLd = {
   <body class="bg-pearl text-espresso">
     <slot />
     <script>
-      // Motion (GSAP, ScrollTrigger, Lenis) loads after first paint, once the browser is idle,
-      // so it does not compete with the hero for the main thread.
-      const loadMotion = () => import('../scripts/motion.ts');
-      if (document.readyState === 'complete') window.setTimeout(loadMotion, 0);
-      else window.addEventListener('load', () => window.setTimeout(loadMotion, 0));
+      // Motion (GSAP, ScrollTrigger, Lenis) loads on the first real interaction, so it never
+      // competes with first paint. Content below the fold is revealed once the visitor scrolls.
+      let started = false;
+      const loadMotion = () => {
+        if (started) return;
+        started = true;
+        import('../scripts/motion.ts');
+        ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach((e) => window.removeEventListener(e, loadMotion));
+      };
+      ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach((e) =>
+        window.addEventListener(e, loadMotion, { passive: true, once: true }));
     </script>
   </body>
 </html>
