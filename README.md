@@ -44,7 +44,7 @@ npm run dev        # http://localhost:4321
 
 | Key | Example | Notes |
 |---|---|---|
-| `PUBLIC_SITE_URL` | `https://aurum-luxe.vercel.app` | The live URL or a custom domain. Used for the sitemap and canonical links. |
+| `PUBLIC_SITE_URL` | `https://aurum-luxe-web-zeta.vercel.app` | The live URL or a custom domain. Used for the sitemap and canonical links. |
 | `PUBLIC_WHATSAPP_NUMBER` | `919XXXXXXXXX` | Digits only, with country code. Replace the placeholder. |
 | `PUBLIC_FORM_ENDPOINT` | Formspree or Web3Forms URL | Optional. If empty, appointment requests open in WhatsApp. |
 
@@ -63,14 +63,14 @@ Photos: Unsplash (free licence).
 **Placeholders still in the site** (file and line, as of this commit)
 
 - `src/data/site.ts:11`: agency name and URL `https://smanvit.com`. Confirm before a client sees it.
-- `src/data/site.ts:15`: WhatsApp number falls back to `910000000000`. Set `PUBLIC_WHATSAPP_NUMBER` in Vercel.
-- `src/data/site.ts:18`: phone `+91 90000 00000`. Replace it, then restore `telephone` in the JSON-LD (`src/layouts/Base.astro`).
-- `src/data/site.ts:19`: email `hello@aurumandco.example`. Replace it, then restore `email` in the JSON-LD.
-- `src/data/site.ts:20`: showroom address is the area only ("full address shared on booking"). Replace it only with a real address the business agrees to publish.
-- `src/data/site.ts:22`: map link is an area search, not a pin. Keep it unless the business gives an address.
-- `src/data/site.ts:23`: Instagram is `#`. Replace it with the real profile.
+- `src/data/site.ts:16`: WhatsApp number is empty until `PUBLIC_WHATSAPP_NUMBER` is set. Until then, enquiry links go to the appointment form and the form shows "WhatsApp enquiries open at launch (illustrative)".
+- `src/data/site.ts:20`: phone `+91 90000 00000`. Replace it, then restore `telephone` in the JSON-LD (`src/layouts/Base.astro`).
+- `src/data/site.ts:21`: email `hello@aurumandco.example`. Replace it, then restore `email` in the JSON-LD.
+- `src/data/site.ts:22`: showroom address is the area only ("full address shared on booking"). Replace it only with a real address the business agrees to publish.
+- `src/data/site.ts:24`: map link is an area search, not a pin. Keep it unless the business gives an address.
+- `src/data/site.ts:25`: Instagram is `#`. Replace it with the real profile.
 - `src/data/site.ts` (pieces, testimonials, stats, care tips, FAQ): all illustrative. Keep the "illustrative" labels unless the content is verified.
-- `astro.config.mjs:7`: fallback site URL is `https://aurum-luxe.vercel.app`, which is not this project's domain. Set `PUBLIC_SITE_URL` in Vercel (done for `aurum-luxe-web`).
+- `astro.config.mjs:9`: fallback site URL is `https://aurum-luxe-web-zeta.vercel.app`. Set `PUBLIC_SITE_URL` in Vercel when a custom domain exists.
 - Photos are Unsplash stock images, not the business's own.
 
 **Environment variables** (Vercel → Project → Settings → Environment Variables)
@@ -78,8 +78,8 @@ Photos: Unsplash (free licence).
 | Variable | Status | Used in |
 |---|---|---|
 | `PUBLIC_SITE_URL` | Set to `https://aurum-luxe-web-zeta.vercel.app` for production. Change it to the custom domain when one exists. | `astro.config.mjs`, sitemap, canonical and OG tags |
-| `PUBLIC_WHATSAPP_NUMBER` | Not set. Digits only, with country code. | `src/data/site.ts:15` |
-| `PUBLIC_FORM_ENDPOINT` | Not set. Optional. If empty, appointment requests open WhatsApp. | `src/components/Appointment.astro:8` |
+| `PUBLIC_WHATSAPP_NUMBER` | Not set. Digits only, with country code. | `src/data/site.ts:16` |
+| `PUBLIC_FORM_ENDPOINT` | Not set. Optional. If empty, appointment requests open WhatsApp once `PUBLIC_WHATSAPP_NUMBER` is set; until then nothing is sent. | `src/components/Appointment.astro:8` |
 
 **Claims that must not be added without proof**
 

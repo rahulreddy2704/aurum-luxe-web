@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Read PUBLIC_SITE_URL from the environment or a .env file. Falls back to the default below.
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
-const site = process.env.PUBLIC_SITE_URL || env.PUBLIC_SITE_URL || 'https://aurum-luxe.vercel.app';
+const site = process.env.PUBLIC_SITE_URL || env.PUBLIC_SITE_URL || 'https://aurum-luxe-web-zeta.vercel.app';
 
 // Static output: Vercel serves dist/ directly, no adapter needed.
 export default defineConfig({
