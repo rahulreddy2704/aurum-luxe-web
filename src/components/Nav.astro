@@ -45,22 +45,3 @@ import { brand, nav, contact, copy } from '../data/site';
   </div>
 </dialog>
 
-<script>
-  const header = document.getElementById('top')!;
-  const nav = header.querySelector('nav')!;
-  const onScroll = () => { nav.style.transform = window.scrollY > 80 ? 'scale(0.96)' : ''; };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  const dialog = document.getElementById('menu') as HTMLDialogElement;
-  const openBtn = document.getElementById('menu-open') as HTMLButtonElement;
-  openBtn.addEventListener('click', () => {
-    dialog.showModal();
-    openBtn.setAttribute('aria-expanded', 'true');
-    dialog.querySelector<HTMLAnchorElement>('.menu-link')?.focus();
-  });
-  document.getElementById('menu-close')!.addEventListener('click', () => dialog.close());
-  dialog.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dialog.close()));
-  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => openBtn.setAttribute('aria-expanded', 'false'));
-</script>

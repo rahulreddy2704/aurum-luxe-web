@@ -25,12 +25,3 @@ const btn = 'inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center 
     class={`${btn} motion-reduce:hidden`}>{copy.marquee.label}</button>
 </section>
 
-<script>
-  const root = document.querySelector<HTMLElement>('[data-marquee]')!;
-  const btn = document.querySelector<HTMLButtonElement>('[data-marquee-pause]')!;
-  btn.addEventListener('click', () => {
-    const paused = btn.getAttribute('aria-pressed') !== 'true';
-    root.classList.toggle('is-paused', paused);
-    btn.setAttribute('aria-pressed', String(paused));
-  });
-</script>

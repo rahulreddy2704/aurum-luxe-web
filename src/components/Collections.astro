@@ -34,36 +34,3 @@ const chip = 'relative inline-flex min-h-11 items-center rounded-full border bor
   <QuickView />
 </section>
 
-<script>
-  import { syncWishlistUI, toggleWishlist, WISHLIST_EVENT } from '../lib/wishlist';
-
-  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-  const items = Array.from(document.querySelectorAll<HTMLElement>('#grid > li'));
-  const count = document.getElementById('result-count')!;
-  const empty = document.getElementById('empty')!;
-
-  function apply(value: string) {
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === value)));
-    let shown = 0;
-    items.forEach((li) => {
-      const show = value === 'all' || li.dataset.category === value;
-      li.classList.toggle('is-out', !show);
-      if (show) shown++;
-    });
-    count.textContent = count.dataset.template!.replace('{n}', String(shown)).replace('{total}', String(items.length));
-    empty.hidden = shown !== 0;
-  }
-
-  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter!)));
-  document.querySelector('[data-reset]')?.addEventListener('click', () => apply('all'));
-
-  // Hearts (grid and QuickView). One delegated handler covers both, including cloned content.
-  document.addEventListener('click', (e) => {
-    const heart = (e.target as HTMLElement).closest<HTMLElement>('[data-wish]');
-    if (heart) toggleWishlist(heart.dataset.wish!);
-  });
-
-  window.addEventListener(WISHLIST_EVENT, syncWishlistUI);
-  syncWishlistUI();
-
-</script>

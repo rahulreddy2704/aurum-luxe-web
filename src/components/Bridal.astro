@@ -25,9 +25,3 @@ const bridalOccasion = appointment.occasions.find((o) => o.startsWith('Wedding')
   </div>
 </section>
 
-<script>
-  import { prefillAppointment } from '../lib/enquiry';
-  document.querySelector<HTMLAnchorElement>('[data-bridal-cta]')?.addEventListener('click', (e) => {
-    prefillAppointment({ occasion: (e.currentTarget as HTMLElement).dataset.occasion });
-  });
-</script>

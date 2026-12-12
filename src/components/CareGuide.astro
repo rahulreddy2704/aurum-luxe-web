@@ -24,28 +24,3 @@ const tab = 'min-h-11 rounded-full border border-espresso/15 px-5 text-sm transi
   ))}
 </section>
 
-<script>
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-
-  function select(i: number, focus = false) {
-    tabs.forEach((t, k) => {
-      const on = k === i;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      const panel = document.getElementById(t.getAttribute('aria-controls')!);
-      if (panel) panel.hidden = !on;
-    });
-    if (focus) tabs[i].focus();
-  }
-
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(i));
-    t.addEventListener('keydown', (e) => {
-      const last = tabs.length - 1;
-      const next = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: last }[e.key];
-      if (next === undefined) return;
-      e.preventDefault();
-      select(next, true);
-    });
-  });
-</script>

@@ -35,16 +35,3 @@ const img = photo('craft-detail.jpg');
   </div>
 </section>
 
-<script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wide = window.matchMedia('(min-width: 768px)').matches;
-  const bar = document.getElementById('craft-progress');
-  const list = document.querySelector<HTMLElement>('#craft ol');
-  if (!reduce && wide && bar && list) {
-    gsap.fromTo(bar, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: list, start: 'top 60%', end: 'bottom 70%', scrub: true } });
-  }
-</script>
