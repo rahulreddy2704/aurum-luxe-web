@@ -65,6 +65,12 @@ const jsonLd = {
   </head>
   <body class="bg-pearl text-espresso">
     <slot />
-    <script>import '../scripts/motion.ts';</script>
+    <script>
+      // Motion (GSAP, ScrollTrigger, Lenis) loads after first paint, once the browser is idle,
+      // so it does not compete with the hero for the main thread.
+      const loadMotion = () => import('../scripts/motion.ts');
+      if (document.readyState === 'complete') window.setTimeout(loadMotion, 0);
+      else window.addEventListener('load', () => window.setTimeout(loadMotion, 0));
+    </script>
   </body>
 </html>
