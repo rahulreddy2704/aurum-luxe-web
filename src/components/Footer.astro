@@ -18,8 +18,10 @@ const link = 'inline-flex min-h-11 items-center underline-offset-4 transition-co
 
       <address class="not-italic leading-relaxed">
         {contact.address.map((l) => <span class="block">{l}</span>)}
-        <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} class={`${link} mt-4 block`}>{contact.phone}</a>
-        <a href={`mailto:${contact.email}`} class={`${link} mt-2 block break-all`}>{contact.email}</a>
+        <div class="mt-4 flex flex-col items-start gap-2">
+          <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} class={link}>{contact.phone}</a>
+          <a href={`mailto:${contact.email}`} class={`${link} break-all`}>{contact.email}</a>
+        </div>
         <a href={contact.instagram} target="_blank" rel="noopener" class={link}>{copy.footer.instagram}</a>
       </address>
 
