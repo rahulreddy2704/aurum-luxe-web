@@ -1,0 +1,51 @@
+---
+// 005 • Caring for your pieces. Accessible tabs: arrow keys, Home and End move between them.
+import { care, copy } from '../data/site';
+const tab = 'min-h-11 rounded-full border border-espresso/15 px-5 text-sm transition-colors hover:border-espresso aria-selected:border-espresso aria-selected:bg-espresso aria-selected:text-pearl';
+---
+<section id="care" class="mx-auto max-w-7xl px-6 pt-40 pb-24 md:px-10">
+  <p class="eyebrow">{copy.care.eyebrow}</p>
+  <h2 class="mt-4 max-w-3xl text-5xl md:text-6xl">{copy.care.title}</h2>
+
+  <div role="tablist" aria-label={copy.care.tabsLabel} class="mt-12 flex flex-wrap gap-2">
+    {care.map((c, i) => (
+      <button type="button" role="tab" id={`care-tab-${i}`} aria-controls={`care-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class={tab}>{c.tab}</button>
+    ))}
+  </div>
+
+  {care.map((c, i) => (
+    <div role="tabpanel" id={`care-panel-${i}`} aria-labelledby={`care-tab-${i}`} tabindex="0" hidden={i !== 0} class="mt-10">
+      <ul class="grid gap-5 md:grid-cols-3">
+        {c.tips.map((t) => (
+          <li class="rounded-card bg-champagne p-7 text-lg leading-relaxed">{t}</li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+
+  function select(i: number, focus = false) {
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls')!);
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', (e) => {
+      const last = tabs.length - 1;
+      const next = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: last }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select(next, true);
+    });
+  });
+</script>
