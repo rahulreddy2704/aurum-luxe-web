@@ -1,63 +1,59 @@
-# Aurum & Co. — landing page
+# Aurum & Co. — fine jewellery landing page
 
-A fine-jewellery boutique landing page for Aurum & Co., a fictional Hyderabad jeweller (gold, diamonds, bridal). Concept brand built by **Smanv Info Tech** as portfolio work.
+**This is a concept project by Smanv Info Tech**, built as portfolio work. Aurum & Co. is a fictional Hyderabad jeweller. Brand, pieces, weights, quotes, stats, showroom details and contact details are all illustrative. Prices are never shown: every piece is "Price on request".
+
 Astro 7 + Tailwind 4 + GSAP/Lenis, static output, deployed on Vercel.
 
-## 1. Open and run (Windows, VS Code)
+## Run it locally
 
 ```powershell
-cd "C:\Users\apurr\Desktop\Dr. Sam Projects\aurum-luxe-web"
-code .
-```
-
-In the VS Code terminal:
-
-```powershell
-npm install        # first time only
-npm run images     # downloads the photos into src/assets/images
+npm install
+npm run images     # downloads the photos listed in src/data/images.json
 npm run dev        # http://localhost:4321
 ```
 
-Then open Claude Code and paste **Prompt 1** from `PROMPT.md`.
+## Commands
 
-## 2. Project map
+| Command | What it does |
+|---|---|
+| `npm run build` | Static build into `dist/` (must finish with zero warnings) |
+| `npm run preview` | Serves the build for checks |
+| `npm test` | Playwright suite (builds and serves its own copy on port 4398) |
+| `npm run images` | Downloads any missing photos |
+| `node scripts/make-og.mjs` | Regenerates `public/og-image.jpg` |
+
+## Where things live
 
 | Path | What it is |
 |------|------------|
-| `CLAUDE.md` | Rules and context Claude Code reads automatically |
-| `PROMPT.md` | Kick-off prompt + optional phase prompts |
-| `docs/section-spec.md` | Every section to build, in order, with behaviour |
-| `docs/design-direction.md` | Palette, type, motion, and what we take from getsync.si |
-| `docs/audit.md` | Problems in the original draft |
-| `src/data/site.ts` | All page content |
-| `src/data/images.json` | Photo list (from the original draft + added) |
-| `src/styles/global.css` | Design tokens |
-| `reference/original-draft/` | The ChatGPT version, for reference only |
+| `src/data/site.ts` | All copy, pieces, FAQ, care tips, showroom details |
+| `src/data/images.json` | Photo list with Unsplash IDs and alt text |
+| `src/styles/global.css` | Design tokens (pearl, champagne, espresso, gold) |
+| `src/components/` | One component per section |
+| `src/lib/` | Wishlist storage, WhatsApp links, appointment validation |
+| `src/scripts/motion.ts` | Smooth scroll and reveals (off under reduced motion) |
+| `tests/smoke.spec.ts` | Playwright checks |
+| `CLAUDE.md`, `docs/` | Project rules and specs |
+| `reference/original-draft/` | The original draft, for reference only |
 
-## 3. Push to GitHub (your personal account)
+## Deploy on Vercel (client account)
 
-```powershell
-git init
-git add .
-git commit -m "Initial scaffold"
-gh repo create aurum-luxe-web --public --source . --push
-```
+1. In Vercel, choose **Add New → Project**, then **Import Git Repository**, and pick this repo.
+2. Framework preset: **Astro** (auto-detected). Build command `npm run build`, output `dist`.
+3. Under **Environment Variables**, set:
 
-## 4. Deploy on the client's Vercel account
+| Key | Example | Notes |
+|---|---|---|
+| `PUBLIC_SITE_URL` | `https://aurum-luxe.vercel.app` | The live URL or a custom domain. Used for the sitemap and canonical links. |
+| `PUBLIC_WHATSAPP_NUMBER` | `919XXXXXXXXX` | Digits only, with country code. Replace the placeholder. |
+| `PUBLIC_FORM_ENDPOINT` | Formspree or Web3Forms URL | Optional. If empty, appointment requests open in WhatsApp. |
 
-Vercel only auto-deploys commits from a **private** repo when the commit author belongs to the Vercel account/team; on the free Hobby plan that means only the account owner. So either:
+4. Click **Deploy**.
 
-- **A. Public repo + client's Vercel (simplest):** Vercel → *Add New → Project* → *Import Git Repository* → paste the public repo URL → Framework *Astro* (auto-detected) → Deploy.
-- **B. Client's Vercel on Pro:** the client invites you to their team; then import the private repo.
+Vercel's Hobby plan is for personal, non-commercial use. A client's commercial site should be on Pro. Private repos only auto-deploy commits from the owning Vercel account, so either make the repo public or invite the owner to the client's team.
 
-Environment variables (optional): `PUBLIC_SITE_URL`, `PUBLIC_WHATSAPP_NUMBER` (digits only, with country code), `PUBLIC_FORM_ENDPOINT` (Formspree/Web3Forms; empty = enquiries go to WhatsApp).
+## Before showing a client
 
-Vercel's Hobby plan is for personal, non-commercial use; a client's commercial site should be on Pro.
-
-## 5. Content honesty
-
-Everything is illustrative: brand, products, weights, prices, stats and testimonials, contact details. Keep the labels that say so. Before using this for a real business, replace `src/data/site.ts` with verified data.
-
-Jewellery note: only show hallmark or certification claims a real client can substantiate.
+Replace the placeholders in `src/data/site.ts` (address, phone, email, Instagram, pieces, prices note, testimonials) with verified information. Keep the "illustrative" and concept labels unless the content is real. Do not add hallmark, certification, buy-back or exchange claims unless the business can substantiate them.
 
 Photos: Unsplash (free licence).
