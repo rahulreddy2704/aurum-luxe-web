@@ -110,12 +110,21 @@ test('wishlist: save persists across reload, drawer lists it, remove works', asy
   await page.keyboard.press('Escape');
 });
 
-test('WhatsApp enquiry from QuickView carries the piece name', async ({ page }) => {
+test('no WhatsApp number is published while PUBLIC_WHATSAPP_NUMBER is unset', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.content()).not.toContain('910000000000');
+  await expect(page.locator('a[href*="wa.me"]')).toHaveCount(0);
+});
+
+test('QuickView enquiry goes to the appointment form until WhatsApp is live', async ({ page }) => {
   await page.goto('/');
   await page.locator('#grid [data-open="solstice-pendant"]').first().click();
-  const href = await page.locator('#qv-body [data-wa]').getAttribute('href');
-  expect(href).toContain('https://wa.me/');
-  expect(decodeURIComponent(href!)).toContain('The Solstice Pendant');
+  const link = page.locator('#qv-body [data-wa]');
+  await expect(link).toHaveText('Enquire by appointment');
+  await expect(link).toHaveAttribute('href', '#appointment');
+  await link.click();
+  await expect(page.locator('#quickview')).not.toHaveAttribute('open', '');
+  await expect(page.locator('#appointment')).toBeInViewport();
 });
 
 test('care guide: tabs switch and arrow keys move between them', async ({ page }) => {

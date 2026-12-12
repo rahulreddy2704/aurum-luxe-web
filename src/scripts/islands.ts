@@ -103,9 +103,12 @@ const form = document.getElementById('appointment-form') as HTMLFormElement;
         status.textContent = d.success;
         form.reset();
         dateInput.min = localToday();
-      } else {
+      } else if (d.waNumber) {
         window.open(whatsappUrl(d.waNumber, summary), '_blank', 'noopener');
         status.textContent = d.whatsapp;
+      } else {
+        // No endpoint and no WhatsApp number yet: nothing is sent.
+        status.textContent = d.pending;
       }
     } catch {
       status.textContent = d.error;
@@ -235,11 +238,23 @@ const header = document.getElementById('top')!;
   dialog.addEventListener('close', () => openBtn.setAttribute('aria-expanded', 'false'));
 }
 
+// Without a WhatsApp number, enquiry links close the dialog and go to the appointment form.
+function goToAppointment(dialog: HTMLDialogElement) {
+  dialog.addEventListener('close', () => document.getElementById('appointment')?.scrollIntoView({ block: 'start' }), { once: true });
+  dialog.close();
+}
+
 // ---- QuickView
 {
 const dialog = document.getElementById('quickview') as HTMLDialogElement;
   const body = document.getElementById('qv-body')!;
   let trigger: HTMLElement | null = null;
+
+  body.addEventListener('click', (e) => {
+    if (dialog.dataset.waNumber || !(e.target as HTMLElement).closest('[data-wa]')) return;
+    e.preventDefault();
+    goToAppointment(dialog);
+  });
 
   function wireCarousel(root: HTMLElement) {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
@@ -262,7 +277,7 @@ const dialog = document.getElementById('quickview') as HTMLDialogElement;
 
     const name = body.querySelector('#qv-title')?.textContent ?? '';
     const wa = body.querySelector<HTMLAnchorElement>('[data-wa]');
-    if (wa) wa.href = whatsappUrl(dialog.dataset.waNumber!, `${dialog.dataset.waText} I'm interested in ${name}.`);
+    if (wa && dialog.dataset.waNumber) wa.href = whatsappUrl(dialog.dataset.waNumber, `${dialog.dataset.waText} I'm interested in ${name}.`);
 
     const carousel = body.querySelector<HTMLElement>('[data-carousel]');
     if (carousel && carousel.querySelectorAll('[data-slide]').length > 1) wireCarousel(carousel);
@@ -382,7 +397,7 @@ const dialog = document.getElementById('wishlist') as HTMLDialogElement;
     list.hidden = saved.length === 0;
     send.hidden = saved.length === 0;
     const body = saved.map((p) => `- ${p.name}`).join('\n');
-    send.href = whatsappUrl(dialog.dataset.waNumber!, `${dialog.dataset.intro}\n${body}`);
+    if (dialog.dataset.waNumber) send.href = whatsappUrl(dialog.dataset.waNumber, `${dialog.dataset.intro}\n${body}`);
   }
 
   list.addEventListener('click', (e) => {
@@ -399,5 +414,10 @@ const dialog = document.getElementById('wishlist') as HTMLDialogElement;
   dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { unlockScroll(); opener.focus({ preventScroll: true }); });
+  send.addEventListener('click', (e) => {
+    if (dialog.dataset.waNumber) return;
+    e.preventDefault();
+    goToAppointment(dialog);
+  });
   window.addEventListener(WISHLIST_EVENT, () => { if (dialog.open) render(); });
 }

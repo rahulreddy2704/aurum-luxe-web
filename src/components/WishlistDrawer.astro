@@ -18,7 +18,7 @@ const btn = 'inline-flex min-h-11 items-center justify-center rounded-full px-5 
     <p id="wish-empty" class="mt-8 flex-1 text-muted">{copy.wishlist.empty}</p>
 
     <div class="mt-6 border-t border-espresso/10 pt-6">
-      <a id="wish-send" href="#" target="_blank" rel="noopener" hidden class={`${btn} w-full bg-espresso text-pearl hover:bg-gold-dark`}>{copy.wishlist.send}</a>
+      <a id="wish-send" href={contact.whatsappLive ? '#' : '#appointment'} target={contact.whatsappLive ? '_blank' : undefined} rel="noopener" hidden class={`${btn} w-full bg-espresso text-pearl hover:bg-gold-dark`}>{contact.whatsappLive ? copy.wishlist.send : copy.wishlist.sendFallback}</a>
     </div>
   </div>
 </dialog>

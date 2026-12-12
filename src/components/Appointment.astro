@@ -17,7 +17,8 @@ const preferNot = appointment.budgets.indexOf('Prefer not to say');
     <div>
       <p class="eyebrow">{copy.appointment.eyebrow}</p>
       <h2 class="mt-4 text-5xl md:text-6xl">{copy.appointment.title}</h2>
-      <p class="mt-6 max-w-lg text-lg leading-relaxed text-muted">{copy.appointment.body}</p>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-muted">{contact.whatsappLive ? copy.appointment.body : copy.appointment.bodyFallback}</p>
+      {!contact.whatsappLive && <p class="mt-3 max-w-lg text-sm text-muted">{copy.appointment.whatsappPending}</p>}
 
       <figure class="relative mt-10 aspect-[4/3] overflow-hidden rounded-panel bg-champagne">
         <Image src={img.src} alt={img.alt} widths={[800, 1200]} sizes="(min-width: 1024px) 45vw, 100vw" class="h-full w-full object-cover" />
@@ -32,7 +33,7 @@ const preferNot = appointment.budgets.indexOf('Prefer not to say');
       <a href={contact.mapsUrl} target="_blank" rel="noopener" class="mt-8 inline-flex min-h-11 items-center text-base underline underline-offset-4 hover:text-gold-dark">{copy.appointment.mapLabel}</a>
     </div>
 
-    <form id="appointment-form" novalidate data-endpoint={endpoint} data-wa-number={contact.whatsapp} data-sending={copy.appointment.sending} data-success={copy.appointment.success} data-whatsapp={copy.appointment.whatsappOpened} data-error={copy.appointment.error} data-submit={copy.appointment.submit} data-err-name={copy.appointment.nameError} data-err-phone={copy.appointment.phoneError} data-err-email={copy.appointment.emailError} data-err-consent={copy.appointment.consentError} data-err-date-required={copy.appointment.dateRequired} data-err-date-rule={copy.appointment.dateError} class="rounded-panel bg-champagne p-7 md:p-10">
+    <form id="appointment-form" novalidate data-endpoint={endpoint} data-wa-number={contact.whatsapp} data-sending={copy.appointment.sending} data-success={copy.appointment.success} data-whatsapp={copy.appointment.whatsappOpened} data-pending={copy.appointment.whatsappPending}data-error={copy.appointment.error} data-submit={copy.appointment.submit} data-err-name={copy.appointment.nameError} data-err-phone={copy.appointment.phoneError} data-err-email={copy.appointment.emailError} data-err-consent={copy.appointment.consentError} data-err-date-required={copy.appointment.dateRequired} data-err-date-rule={copy.appointment.dateError} class="rounded-panel bg-champagne p-7 md:p-10">
       <div class="grid gap-6 sm:grid-cols-2">
         <div>
           <label for="appt-name" class={label}>{copy.appointment.nameLabel}</label>

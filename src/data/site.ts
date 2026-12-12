@@ -12,7 +12,9 @@ export const brand = {
 };
 
 export const contact = {
-  whatsapp: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '910000000000',
+  // Empty until the owner sets PUBLIC_WHATSAPP_NUMBER. Until then, WhatsApp links go to the appointment form.
+  whatsapp: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '',
+  whatsappLive: Boolean(import.meta.env.PUBLIC_WHATSAPP_NUMBER),
   whatsappText: 'Hello Aurum & Co., I would like to enquire about your jewellery.',
   // TODO: restore telephone and email in the JSON-LD (src/layouts/Base.astro) once real contact details exist.
   phone: '+91 90000 00000',
@@ -147,6 +149,7 @@ export const copy = {
     priceOnRequest: 'Price on request',
     specsNote: 'Weights, purities and stones are illustrative.',
     enquire: 'Enquire on WhatsApp',
+    enquireFallback: 'Enquire by appointment',
     open: 'View details',
     wishlistAdd: 'Save to wishlist',
     wishlistRemove: 'Remove from wishlist',
@@ -162,6 +165,7 @@ export const copy = {
     empty: 'Nothing saved yet. Tap the heart on any piece to keep it here.',
     remove: 'Remove',
     send: 'Send my wishlist on WhatsApp',
+    sendFallback: 'Request an appointment with this list',
     close: 'Close wishlist',
     intro: 'Saved on this device only. Nothing is sent until you tap the button below.',
     messageIntro: 'Hello Aurum & Co., I have saved these pieces:',
@@ -182,6 +186,8 @@ export const copy = {
     eyebrow: '008 • Visit the showroom',
     title: 'Book a private styling appointment.',
     body: 'Share a few details and our team will confirm a time. Or message us directly on WhatsApp.',
+    bodyFallback: 'Share a few details and our team will confirm a time.',
+    whatsappPending: 'WhatsApp enquiries open at launch (illustrative).',
     slotLabel: 'Preferred time',
     dateLabel: 'Preferred date',
     occasionLabel: 'Occasion',

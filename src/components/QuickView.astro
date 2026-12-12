@@ -59,7 +59,7 @@ const categoryLabel = (v: string) => categories.find((c) => c.value === v)?.labe
           </dl>
           <p class="text-sm text-muted">{copy.collections.specsNote}</p>
           <div class="mt-auto flex flex-wrap gap-3 pt-2">
-            <a data-wa href="#" target="_blank" rel="noopener" class={`${btn} bg-espresso text-pearl hover:bg-gold-dark`}>{copy.collections.enquire}</a>
+            <a data-wa href={contact.whatsappLive ? '#' : '#appointment'} target={contact.whatsappLive ? '_blank' : undefined} rel="noopener" class={`${btn} bg-espresso text-pearl hover:bg-gold-dark`}>{contact.whatsappLive ? copy.collections.enquire : copy.collections.enquireFallback}</a>
             <button type="button" data-wish={p.slug} data-label-on={copy.collections.wishlistRemove} data-label-off={copy.collections.wishlistAdd} aria-pressed="false" class={`${btn} border border-espresso/20 hover:border-espresso`}>
               <span data-heart aria-hidden="true" class="mr-2 text-gold-dark">♡</span><span data-wish-text>{copy.collections.wishlistAdd}</span>
             </button>
