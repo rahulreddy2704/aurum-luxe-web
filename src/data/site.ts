@@ -210,5 +210,6 @@ export const copy = {
     contactEmailLabel: 'Email',
     mapLabel: 'Open in Google Maps',
   },
+  marquee: { pause: 'Pause', play: 'Play', ariaPause: 'Pause the promises', ariaPlay: 'Play the promises' },
   footer: { credit: 'Website by', instagram: 'Instagram', copyright: '© {year} Aurum & Co.' },
 };

@@ -1,19 +1,39 @@
 ---
-// Champagne band with the trust points looping slowly. Pauses on hover and focus.
-// Under reduced motion it becomes a static, wrapped row (see global.css).
-import { trust } from '../data/site';
+// Champagne band with the trust points looping slowly. Pauses on hover and focus, and has a
+// visible pause/play button (WCAG 2.2.2). Under reduced motion it is a static, wrapped row
+// (see global.css) and the button is hidden.
+import { trust, copy } from '../data/site';
+const btn = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-espresso/15 bg-champagne px-4 text-sm transition-colors hover:border-espresso';
 ---
-<section aria-label="Our promises" class="marquee overflow-hidden border-y border-gold/40 bg-champagne py-5">
-  <div class="marquee-track flex w-max items-center">
-    <ul class="flex shrink-0 items-center">
-      {trust.map((t) => (
-        <li class="flex items-center"><span class="whitespace-nowrap px-8 font-display text-2xl italic md:text-3xl">{t}</span><span aria-hidden="true" class="text-gold-dark">✦</span></li>
-      ))}
-    </ul>
-    <ul aria-hidden="true" class="marquee-dup flex shrink-0 items-center">
-      {trust.map((t) => (
-        <li class="flex items-center"><span class="whitespace-nowrap px-8 font-display text-2xl italic md:text-3xl">{t}</span><span class="text-gold-dark">✦</span></li>
-      ))}
-    </ul>
+<section aria-label="Our promises" class="relative overflow-hidden border-y border-gold/40 bg-champagne py-5">
+  <div class="marquee" data-marquee>
+    <div class="marquee-track flex w-max items-center">
+      <ul class="flex shrink-0 items-center">
+        {trust.map((t) => (
+          <li class="flex items-center"><span class="whitespace-nowrap px-8 font-display text-2xl italic md:text-3xl">{t}</span><span aria-hidden="true" class="text-gold-dark">✦</span></li>
+        ))}
+      </ul>
+      <ul aria-hidden="true" class="marquee-dup flex shrink-0 items-center">
+        {trust.map((t) => (
+          <li class="flex items-center"><span class="whitespace-nowrap px-8 font-display text-2xl italic md:text-3xl">{t}</span><span class="text-gold-dark">✦</span></li>
+        ))}
+      </ul>
+    </div>
   </div>
+  <button type="button" data-marquee-pause aria-pressed="false" aria-label={copy.marquee.ariaPause}
+    data-label-pause={copy.marquee.pause} data-label-play={copy.marquee.play}
+    data-aria-pause={copy.marquee.ariaPause} data-aria-play={copy.marquee.ariaPlay}
+    class={`${btn} absolute right-4 top-1/2 -translate-y-1/2 motion-reduce:hidden`}>{copy.marquee.pause}</button>
 </section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-marquee]')!;
+  const btn = root.parentElement!.querySelector<HTMLButtonElement>('[data-marquee-pause]')!;
+  btn.addEventListener('click', () => {
+    const paused = btn.getAttribute('aria-pressed') !== 'true';
+    root.classList.toggle('is-paused', paused);
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.setAttribute('aria-label', paused ? btn.dataset.ariaPlay! : btn.dataset.ariaPause!);
+    btn.textContent = paused ? btn.dataset.labelPlay! : btn.dataset.labelPause!;
+  });
+</script>

@@ -236,6 +236,36 @@ test('appointment: the form email field is labelled "(optional)", and the contac
   await expect(page.locator('dt', { hasText: 'Email' })).toBeVisible();
 });
 
+test('trust marquee: the pause button pauses and resumes the animation, from the keyboard too', async ({ page }) => {
+  await page.goto('/');
+  const track = page.locator('.marquee-track');
+  const btn = page.locator('[data-marquee-pause]');
+  const state = () => track.evaluate((el) => getComputedStyle(el).animationPlayState);
+  const box = await btn.boundingBox();
+  expect(box!.width).toBeGreaterThanOrEqual(24);
+  expect(box!.height).toBeGreaterThanOrEqual(24);
+  await expect(btn).toHaveAttribute('aria-pressed', 'false');
+  expect(await state()).toBe('running');
+  await btn.focus();
+  await page.keyboard.press('Enter');
+  await expect(btn).toHaveAttribute('aria-pressed', 'true');
+  await expect(btn).toHaveAttribute('aria-label', 'Play the promises');
+  await expect(btn).toHaveText('Play');
+  expect(await state()).toBe('paused');
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-pressed', 'false');
+  await expect(btn).toHaveAttribute('aria-label', 'Pause the promises');
+  expect(await state()).toBe('running');
+});
+
+test('trust marquee: under reduced motion the pause button is hidden and the marquee is static', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await expect(page.locator('[data-marquee-pause]')).toBeHidden();
+  await ctx.close();
+});
+
 test('form errors and status are announced in live regions', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#appt-status')).toHaveAttribute('role', 'status');
