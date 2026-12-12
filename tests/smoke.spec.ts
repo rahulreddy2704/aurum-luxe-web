@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { whatsappUrl } from '../src/lib/enquiry';
 import { validateDate, localToday, validatePhone } from '../src/lib/appointment';
 
