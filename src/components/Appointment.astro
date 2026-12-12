@@ -48,10 +48,16 @@ const preferNot = appointment.budgets.indexOf('Prefer not to say');
           </div>
           <p id="appt-phone-err" class={errorCls}>{copy.appointment.phoneError}</p>
         </div>
-        <div class="sm:col-span-2">
+        <div>
           <label for="appt-email" class={label}>{copy.appointment.emailLabel}</label>
           <input id="appt-email" name="email" type="email" autocomplete="email" aria-describedby="appt-email-err" class={field} />
           <p id="appt-email-err" class={errorCls}>{copy.appointment.emailError}</p>
+        </div>
+        <div>
+          <label for="appt-budget" class={label}>{copy.appointment.budgetLabel}</label>
+          <select id="appt-budget" name="budget" class={field}>
+            {appointment.budgets.map((b, i) => <option value={b} selected={i === preferNot}>{b}</option>)}
+          </select>
         </div>
         <div>
           <label for="appt-date" class={label}>{copy.appointment.dateLabel}</label>
@@ -74,12 +80,6 @@ const preferNot = appointment.budgets.indexOf('Prefer not to say');
             ))}
           </div>
         </fieldset>
-        <div>
-          <label for="appt-budget" class={label}>{copy.appointment.budgetLabel}</label>
-          <select id="appt-budget" name="budget" class={field}>
-            {appointment.budgets.map((b, i) => <option value={b} selected={i === preferNot}>{b}</option>)}
-          </select>
-        </div>
         <div class="sm:col-span-2">
           <label for="appt-message" class={label}>{copy.appointment.messageLabel}</label>
           <textarea id="appt-message" name="message" rows="4" maxlength="500" class={`${field} py-3`}></textarea>
