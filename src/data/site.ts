@@ -39,7 +39,7 @@ export const hero = {
   caption: 'The Signature Edit',
 };
 
-export const trust = ['Thoughtful craftsmanship', 'Hallmark-conscious selection', 'Personal styling appointments', 'Care beyond purchase'];
+export const trust = ['Thoughtful craftsmanship', 'Considered design', 'Personal styling appointments', 'Care beyond purchase'];
 
 export const statement =
   'Whether you are marking a milestone, choosing a gift or treating yourself, we believe the right piece should feel personal, considered and made to last a lifetime.';
@@ -72,7 +72,7 @@ export const pieces: Piece[] = [
   { slug: 'solstice-pendant', name: 'The Solstice Pendant', category: 'necklaces', metal: '18K yellow gold', approxWeight: '≈ 6.2 g', occasion: 'Everyday', tag: 'Bestseller', image: 'solstice-pendant.jpg', gallery: ['necklace-layered.jpg'], description: 'A sunburst pendant on a fine cable chain, made to be layered or worn alone.' },
   { slug: 'celeste-ring', name: 'Celeste Diamond Ring', category: 'rings', metal: '18K white gold', stones: 'Round brilliant diamond', approxWeight: '≈ 3.8 g', occasion: 'Engagement', image: 'celeste-ring.jpg', gallery: ['ring-detail.jpg'], description: 'A single brilliant held in a slim four-claw setting that lets the stone do the talking.' },
   { slug: 'petal-drops', name: 'Petal Drop Earrings', category: 'earrings', metal: '22K yellow gold', approxWeight: '≈ 7.5 g', occasion: 'Festive', tag: 'New', image: 'petal-drops.jpg', gallery: [], description: 'Hand-finished petals that catch the light with every movement.' },
-  { slug: 'heirloom-set', name: 'The Heirloom Set', category: 'bridal', metal: '22K yellow gold', stones: 'Polki & emerald drops', approxWeight: '≈ 64 g', occasion: 'Wedding', tag: 'Bridal edit', image: 'heirloom-set.jpg', gallery: ['bridal-detail.jpg'], description: 'A heritage-inspired necklace and earring set, made to be passed down.' },
+  { slug: 'heirloom-bands', name: 'Heirloom Bands', category: 'bridal', metal: '22K yellow gold', approxWeight: '≈ 9.6 g (pair)', occasion: 'Wedding', tag: 'Bridal edit', image: 'heirloom-bands.jpg', gallery: [], description: 'A pair of wedding bands with a heritage-inspired finish, made to be passed down.' },
   { slug: 'aria-stack', name: 'Aria Stacking Rings', category: 'rings', metal: '18K rose & yellow gold', approxWeight: '≈ 5.1 g (set of 3)', occasion: 'Everyday', image: 'aria-stack.jpg', gallery: [], description: 'Three delicate bands to mix, match and wear every day.' },
   { slug: 'luna-necklace', name: 'Luna Diamond Necklace', category: 'necklaces', metal: '18K white gold', stones: 'Graduated diamonds', approxWeight: '≈ 14.6 g', occasion: 'Celebration', tag: 'Limited', image: 'luna-necklace.jpg', gallery: [], description: 'A line of graduated diamonds that sits perfectly at the collarbone.' },
   { slug: 'kaveri-bangles', name: 'Kaveri Bangles', category: 'bangles', metal: '22K yellow gold', approxWeight: '≈ 32 g (pair)', occasion: 'Festive', image: 'kaveri-bangles.jpg', gallery: [], description: 'Softly textured bangles inspired by the flow of a river.' },
