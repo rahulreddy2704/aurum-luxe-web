@@ -12,10 +12,12 @@ const btn = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-f
 
   <div id="quotes" role="region" aria-roledescription="carousel" aria-label={copy.testimonials.label} class="relative mt-12 min-h-[18rem]">
     {testimonials.map((t, i) => (
-      <figure role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${total}`} data-slide hidden={i !== 0} class="[&:not([hidden])]:animate-[fade-in_0.9s_var(--ease-out-expo)]">
+      <div role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${total}`} data-slide hidden={i !== 0} class="[&:not([hidden])]:animate-[fade-in_0.9s_var(--ease-out-expo)]">
+      <figure>
         <blockquote class="font-display text-4xl italic leading-snug md:text-5xl">“{t.quote}”</blockquote>
         <figcaption class="mt-8 text-sm text-muted"><span class="font-medium text-espresso">{t.name}</span> · {t.role}</figcaption>
       </figure>
+      </div>
     ))}
   </div>
 
