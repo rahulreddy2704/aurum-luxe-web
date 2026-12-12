@@ -1,0 +1,50 @@
+---
+// 003 • The craft. Desktop: the photo stays fixed (sticky) while the four steps scroll past,
+// and a gold line fills with the scroll. Mobile: stacked. Reduced motion: the line stays full.
+import { Image } from 'astro:assets';
+import { craft, copy } from '../data/site';
+import { photo } from '../lib/images';
+const img = photo('craft-detail.jpg');
+---
+<section id="craft" class="mx-auto max-w-7xl px-6 pt-40 pb-24 md:px-10">
+  <p class="eyebrow">{copy.craft.eyebrow}</p>
+  <h2 class="mt-4 max-w-3xl text-5xl md:text-6xl">{copy.craft.title}</h2>
+
+  <div class="mt-16 grid gap-12 md:grid-cols-2 md:gap-16">
+    <figure class="md:sticky md:top-28 md:self-start">
+      <div class="relative aspect-[4/5] overflow-hidden rounded-panel bg-champagne md:h-[78svh] md:aspect-auto">
+        <Image src={img.src} alt={img.alt} widths={[600, 900, 1200]} sizes="(min-width: 768px) 50vw, 100vw" class="h-full w-full object-cover" />
+      </div>
+      <figcaption class="mt-3 text-sm text-muted">{copy.craft.note}</figcaption>
+    </figure>
+
+    <div class="relative">
+      <div aria-hidden="true" class="absolute left-0 top-0 hidden h-full w-px bg-gold/40 md:block">
+        <div id="craft-progress" class="h-full w-full origin-top bg-gold-dark"></div>
+      </div>
+      <ol class="pl-0 md:pl-10">
+        {craft.map((s) => (
+          <li class="flex min-h-[50svh] flex-col justify-center py-10 md:min-h-[72svh]">
+            <p class="font-display text-2xl italic text-gold-dark">{s.step}</p>
+            <h3 class="mt-3 text-4xl md:text-5xl">{s.title}</h3>
+            <p class="mt-5 max-w-md text-lg leading-relaxed text-muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = window.matchMedia('(min-width: 768px)').matches;
+  const bar = document.getElementById('craft-progress');
+  const list = document.querySelector<HTMLElement>('#craft ol');
+  if (!reduce && wide && bar && list) {
+    gsap.fromTo(bar, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: list, start: 'top 60%', end: 'bottom 70%', scrub: true } });
+  }
+</script>
