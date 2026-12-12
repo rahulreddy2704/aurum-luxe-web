@@ -1,0 +1,34 @@
+---
+// Split editorial hero. The headline is visible without JS: the rise animation is off under scripting: none.
+import { Image } from 'astro:assets';
+import { hero, copy } from '../data/site';
+import { photo } from '../lib/images';
+const img = photo('hero-signature.jpg');
+---
+<section id="home" class="mx-auto grid min-h-svh max-w-7xl items-center gap-12 px-6 pb-20 pt-36 md:px-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+  <div class="flex flex-col items-start">
+    <p class="eyebrow rise">{hero.eyebrow}</p>
+    <h1 class="mt-6 text-6xl md:text-8xl">
+      <span class="block pb-1"><span class="rise inline-block">{hero.title[0]}</span></span>
+      <span class="block pb-2"><em class="rise rise-2 inline-block text-gold-dark">{hero.title[1]}</em></span>
+    </h1>
+    <p class="mt-8 max-w-md text-lg leading-relaxed text-muted">{hero.body}</p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href={hero.primaryCta.href} class="inline-flex min-h-11 items-center rounded-full bg-espresso px-7 py-3 text-sm font-medium text-pearl transition-colors hover:bg-gold-dark">{hero.primaryCta.label}</a>
+      <a href={hero.secondaryCta.href} class="inline-flex min-h-11 items-center rounded-full border border-espresso/20 px-7 py-3 text-sm font-medium transition-colors hover:border-espresso">{hero.secondaryCta.label}</a>
+    </div>
+    <p class="mt-14 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-champagne px-4 py-2 text-xs text-espresso">
+      <span aria-hidden="true" class="size-1.5 rounded-full bg-gold-dark"></span>{copy.badge}
+    </p>
+  </div>
+
+  <figure class="relative h-[min(72svh,44rem)] overflow-hidden rounded-panel bg-champagne">
+    <div class="absolute inset-0 overflow-hidden">
+      <Image src={img.src} alt={img.alt} loading="eager" fetchpriority="high" data-parallax widths={[800, 1200, 1600]} sizes="(min-width: 1024px) 50vw, 100vw" class="absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover" />
+    </div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-linear-to-t from-espresso/50 via-transparent to-transparent"></div>
+    <figcaption class="absolute bottom-5 left-5 right-5 flex items-center justify-between">
+      <span class="rounded-full bg-pearl/90 px-4 py-2 text-xs uppercase tracking-[0.18em] text-espresso">{hero.caption}</span>
+    </figcaption>
+  </figure>
+</section>

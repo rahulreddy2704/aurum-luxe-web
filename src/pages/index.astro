@@ -1,15 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
-import { brand, hero, statement } from '../data/site';
+import Hero from '../components/Hero.astro';
+import { statement } from '../data/site';
 ---
 <Base>
   <Nav />
-  <main class="mx-auto max-w-6xl px-6 pt-40 pb-24">
-    <p class="eyebrow">{hero.eyebrow}</p>
-    <h1 class="mt-6 text-6xl md:text-8xl">{hero.title[0]}<br /><em class="text-gold-dark">{hero.title[1]}</em></h1>
-    <p class="mt-6 max-w-xl text-lg text-muted">{hero.body}</p>
-    <p data-reveal-words class="mt-40 font-display text-3xl md:text-5xl leading-tight">{statement}</p>
-    <p data-reveal class="mt-24 text-sm text-muted">{brand.conceptNote}</p>
+  <main>
+    <Hero />
+    <section class="mx-auto max-w-6xl px-6 pt-40 pb-24">
+      <p data-reveal-words class="font-display text-3xl leading-tight md:text-5xl">{statement}</p>
+    </section>
   </main>
 </Base>
