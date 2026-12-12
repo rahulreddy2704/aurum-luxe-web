@@ -1,0 +1,66 @@
+---
+// Floating pearl-glass pill, fixed at the top. Shrinks after 80px of scroll.
+// Mobile: Menu opens a full-screen <dialog> (native focus trap, Esc closes).
+import { brand, nav, contact, copy } from '../data/site';
+---
+<header id="top" class="fixed inset-x-0 top-4 z-50 flex justify-center px-4 pointer-events-none">
+  <nav aria-label="Primary" class="nav-inner pointer-events-auto flex w-full max-w-5xl items-center justify-between gap-4 rounded-full border border-espresso/10 bg-pearl/85 px-4 py-2.5 shadow-[0_10px_40px_-20px_rgba(43,38,32,0.35)] backdrop-blur-md transition-transform duration-700 ease-out-expo md:px-5">
+    <a href="#top" class="flex min-h-11 items-center gap-3 rounded-full focus-visible:outline-offset-4">
+      <span class="grid size-9 place-items-center rounded-full border border-gold font-display text-lg italic text-gold-dark" aria-hidden="true">{brand.monogram}</span>
+      <span class="font-display text-xl leading-none">{brand.name}</span>
+      <span class="sr-only">, back to top</span>
+    </a>
+
+    <ul class="hidden items-center gap-7 text-sm text-espresso lg:flex">
+      {nav.map((item) => (
+        <li><a href={item.href} class="nav-link inline-flex min-h-11 items-center rounded-md transition-colors hover:text-gold-dark">{item.label}</a></li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <button type="button" id="wishlist-open" aria-haspopup="dialog" aria-controls="wishlist" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-espresso/15 px-4 py-2 text-sm font-medium transition-colors hover:border-espresso">
+        <span aria-hidden="true" class="text-gold-dark">♡</span>
+        <span>{copy.wishlist.open}</span>
+        <span class="grid min-w-6 place-items-center rounded-full bg-blush px-1.5 text-xs text-espresso"><span data-wish-count>0</span><span class="sr-only"> saved</span></span>
+      </button>
+      <a href="#appointment" class="hidden min-h-11 items-center rounded-full bg-espresso px-5 text-sm font-medium text-pearl transition-colors hover:bg-gold-dark sm:inline-flex">Book a viewing</a>
+      <button type="button" id="menu-open" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" class="min-h-11 rounded-full border border-espresso/15 px-4 py-2 text-sm font-medium lg:hidden">Menu</button>
+    </div>
+  </nav>
+</header>
+
+<dialog id="menu" aria-label="Site menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-pearl p-0 text-espresso backdrop:bg-espresso/40">
+  <div class="flex h-full flex-col px-6 py-6">
+    <div class="flex items-center justify-between">
+      <span class="font-display text-xl">{brand.name}</span>
+      <button type="button" id="menu-close" class="min-h-11 rounded-full border border-espresso/15 px-5 py-2 text-sm font-medium">Close</button>
+    </div>
+    <ul class="mt-14 flex flex-col gap-3">
+      {nav.map((item) => (
+        <li><a href={item.href} class="menu-link inline-flex min-h-11 rounded-md font-display text-5xl leading-tight italic">{item.label}</a></li>
+      ))}
+      <li><a href="#appointment" class="menu-link inline-flex min-h-11 rounded-md font-display text-5xl leading-tight text-gold-dark">Book a viewing</a></li>
+    </ul>
+    <p class="mt-auto text-sm text-muted">{contact.phone} · {contact.hours[0]}, {contact.hours[1]}</p>
+  </div>
+</dialog>
+
+<script>
+  const header = document.getElementById('top')!;
+  const nav = header.querySelector('nav')!;
+  const onScroll = () => { nav.style.transform = window.scrollY > 80 ? 'scale(0.96)' : ''; };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const dialog = document.getElementById('menu') as HTMLDialogElement;
+  const openBtn = document.getElementById('menu-open') as HTMLButtonElement;
+  openBtn.addEventListener('click', () => {
+    dialog.showModal();
+    openBtn.setAttribute('aria-expanded', 'true');
+    dialog.querySelector<HTMLAnchorElement>('.menu-link')?.focus();
+  });
+  document.getElementById('menu-close')!.addEventListener('click', () => dialog.close());
+  dialog.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dialog.close()));
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => openBtn.setAttribute('aria-expanded', 'false'));
+</script>
