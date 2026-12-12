@@ -14,9 +14,10 @@ export const brand = {
 export const contact = {
   whatsapp: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '910000000000',
   whatsappText: 'Hello Aurum & Co., I would like to enquire about your jewellery.',
+  // TODO: restore telephone and email in the JSON-LD (src/layouts/Base.astro) once real contact details exist.
   phone: '+91 90000 00000',
   email: 'hello@aurumandco.example',
-  address: ['Showroom address placeholder', 'Banjara Hills, Hyderabad', 'Telangana, India'],
+  address: ['Banjara Hills, Hyderabad · full address shared on booking (illustrative)', 'Telangana, India'],
   hours: ['Tuesday – Sunday', '11:00 AM – 8:00 PM', 'Closed Mondays'],
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Banjara+Hills+Hyderabad',
   instagram: '#',
