@@ -1,7 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { whatsappUrl } from '../src/lib/enquiry';
 import { validateDate, localToday, validatePhone } from '../src/lib/appointment';
-import { emi, formatINR } from '../src/lib/format';
 
 // Pure logic: no browser needed.
 test('appointment date rules: past and Monday rejected, Tuesday accepted', () => {
